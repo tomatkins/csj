@@ -1,3 +1,4 @@
+-- Superseded by 20261214072441_csj_fix_profile_trigger_and_insert_policy.sql
 -- Auto-create profile when a new user signs up
 create or replace function public.handle_new_user()
 returns trigger as $$
