@@ -3,7 +3,7 @@ import { updateSession } from '@/lib/supabase/middleware';
 
 const protectedRoutes = ['/dashboard', '/music', '/lessons', '/contact'];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const isProtected = protectedRoutes.some((route) => request.nextUrl.pathname.startsWith(route));
 
