@@ -12,13 +12,16 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet: Array<{ name: string; value: string; options?: Record<string, unknown> }>) {
+        // Cache-Control, Expires, and Pragma arrive as the second argument.
+        // cookies() cannot set response headers; proxy.ts writes them.
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        setAll(cookiesToSet, headers) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options),
             );
           } catch {
-            // noop in server components
+            // Server Components cannot write cookies. The proxy refreshes the session.
           }
         },
       },
