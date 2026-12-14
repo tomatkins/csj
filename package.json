@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "verify:manifesto": "node scripts/verify-manifesto.mjs"
   },
   "dependencies": {
