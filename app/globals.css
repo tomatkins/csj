@@ -1,6 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-space: #0a0a0f;
+  --color-electric: #54d2ff;
+  --color-nebula: #8b5cf6;
+  --color-aurora: #22d3ee;
+  --shadow-glow: 0 0 40px rgba(84, 210, 255, 0.18);
+  --background-image-cosmic: radial-gradient(circle at top, rgba(84,210,255,0.18), transparent 35%), radial-gradient(circle at 20% 20%, rgba(139,92,246,0.22), transparent 30%), radial-gradient(circle at 80% 0%, rgba(34,211,238,0.18), transparent 25%);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --animate-drift: drift 8s ease-in-out infinite;
+  --animate-twinkle: twinkle 6s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+}
 
 :root {
   color-scheme: dark;
