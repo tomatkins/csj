@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { OTP_LENGTH } from '@/lib/otp';
 
 type EmailActionType = 'signup' | 'magiclink' | 'recovery' | 'invite' | 'email_change' | 'reauthentication' | string;
 
@@ -73,8 +74,8 @@ function sanitizeEmail(value: unknown) {
 
 function sanitizeToken(value: unknown) {
   if (typeof value !== 'string') return null;
-  const token = value.replace(/\D/g, '').slice(0, 8);
-  return token.length >= 6 ? token : null;
+  const token = value.replace(/\D/g, '').slice(0, OTP_LENGTH);
+  return token.length === OTP_LENGTH ? token : null;
 }
 
 function getActionLabel(actionType: EmailActionType | undefined) {
@@ -127,7 +128,7 @@ function buildEmailHtml({ token, actionLabel, recipientEmail }: { token: string;
             <tr>
               <td style="padding:8px 36px 0;">
                 <p style="margin:0 0 12px;font-size:15px;line-height:1.7;color:rgba(248,250,252,0.82);">
-                  Hey there — use this 6-digit code to continue your Cloudsurfing Jupiter launch sequence for <span style="color:#ffffff;">${recipientEmail}</span>.
+                  Hey there — use this ${OTP_LENGTH}-digit code to continue your Cloudsurfing Jupiter launch sequence for <span style="color:#ffffff;">${recipientEmail}</span>.
                 </p>
                 <p style="margin:0;font-size:14px;line-height:1.7;color:rgba(248,250,252,0.58);">Your verification code:</p>
               </td>
