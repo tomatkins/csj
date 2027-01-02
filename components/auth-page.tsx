@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { CosmicShell } from '@/components/cosmic-shell';
 import { AuthCard } from '@/components/auth-card';
 import { StatusMessage } from '@/components/status-message';
+import { OTP_LENGTH } from '@/lib/otp';
 
 type Mode = 'signin' | 'signup';
 
@@ -174,7 +175,7 @@ export function AuthPage() {
     }
 
     setLoading(false);
-    setSuccess('Account created. Enter the 6-digit code from your email to finish docking.');
+    setSuccess(`Account created. Enter the ${OTP_LENGTH}-digit code from your email to finish docking.`);
     router.push(`/verify?email=${encodeURIComponent(sanitizedSignup.email)}`);
   };
 
